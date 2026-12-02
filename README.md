@@ -1,37 +1,56 @@
 # FORGE
 
-Accountability lock-screen. Won't let you in until you have logged something real.
+A mentored learning platform in which a week of study only counts once it has
+been demonstrated.
 
-An AI interrogator reads what you say you did today and cross-examines you on it. Generic answers get rejected. Only a specific, convincing answer unlocks the machine. Built this because I kept skipping days and lying to myself about it.
+Live: [forge-ab.vercel.app](https://forge-ab.vercel.app) · Status: in development
 
-## How it works
+## What it does
 
-1. You hit the lock screen
-2. Log what you actually did today
-3. The interrogator grills you. Specific questions, uncomfortable, hard to fake
-4. Convince it and you're in
-5. Skip a day and the streak is gone
+Each learner follows one of 13 career roadmaps, lasting 12 to 43 weeks, with a
+mentor. Before a week is recorded, the platform checks it against the learner's
+actual GitHub commits and deployed work, so progress is not self-reported.
+Mentors release and approve each week, and learners who finish receive a signed
+certificate that an employer can verify.
 
-PIN-locked settings so you can't disable it when things get hard. Consequence mechanisms for skips.
+It also includes a practice engine for the actuarial Exams P and FM, which
+generates graded, non-repeating questions with interactive diagrams.
+
+## How it is organised
+
+```
+data/roadmaps     the 13 roadmaps and their curated video resources
+data/exam-paths   Exam P and Exam FM practice paths
+prisma/           database schema and migrations
+src/              Next.js application
+docs/             design notes
+```
 
 ## Stack
 
-- Next.js (App Router) + TypeScript
-- Prisma + PostgreSQL
+- Next.js (App Router) and TypeScript
+- Prisma and PostgreSQL
 - NextAuth v5
-- OpenRouter (LLM interrogator)
+- KaTeX for mathematical notation
 
-## Setup
+## Running locally
 
 ```bash
 npm install
-cp .env.example .env.local
 npx prisma migrate dev
 npm run dev
 ```
 
-Required env vars: `DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `OPENROUTER_API_KEY`
+At minimum, set `DATABASE_URL`, `AUTH_SECRET` and `AUTH_URL`. Optional features
+(GitHub verification, email, signed certificates, the AI mentor) read further
+variables, which are named where they are used in `src/`.
 
-## Live
+## Limitations
 
-[the-forge-coral-mu.vercel.app](https://the-forge-coral-mu.vercel.app)
+The platform is still in development. Verification checks that commits and
+deployments exist and match the week's tasks; it does not assess the quality of
+the work, which is the mentor's role.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
